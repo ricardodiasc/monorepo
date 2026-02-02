@@ -1,0 +1,25 @@
+module(
+    name = "monorepo",
+    version = "1.0",
+)
+
+bazel_dep(name = "rules_jvm_external", version = "6.7")
+bazel_dep(name = "rules_java", version = "9.0.3")
+bazel_dep(name = "contrib_rules_jvm", version = "0.32.0")
+
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+
+maven.install(
+    artifacts = [
+        "org.apache.commons:commons-text:1.13.0",
+        "org.junit.jupiter:junit-jupiter:5.12.1",
+        "org.junit.platform:junit-platform-launcher:1.12.1",
+        "org.junit.platform:junit-platform-reporting:1.12.1",
+    ],
+    repositories = [
+        "https://repo1.maven.org/maven2",
+    ],
+    # lock_file = "//:maven_install.json",
+)
+
+use_repo(maven, "maven")
